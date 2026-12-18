@@ -1,0 +1,1287 @@
+<meta charset="utf-8">
+<title>Sentier de l'ablatif absolu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;1,400;1,600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#EAF1F3;
+  --bg-deep:#DCE9EC;
+  --surface:#FFFFFF;
+  --surface-sand:#F3E9D4;
+  --ink:#1F2A33;
+  --ink-soft:#4F6470;
+  --line:#C7D6DA;
+  --sea:#2F6E8C;
+  --sea-deep:#1F4E66;
+  --sand:#C9A465;
+  --ember:#C9601A;
+  --ember-soft:#F0D3B4;
+  --danger:#B23A2E;
+  --danger-soft:#F3D2CC;
+  --success:#3E7D5A;
+  --success-soft:#D7E8DA;
+  --font-display:'Cinzel','Trajan Pro',Georgia,serif;
+  --font-latin:'Lora',Georgia,serif;
+  --font-body:'Figtree',-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.5;
+}
+::selection{background:var(--ember-soft);}
+a{color:var(--sea-deep);}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;letter-spacing:.01em;margin:0;}
+.latin{font-family:var(--font-latin);font-style:italic;}
+button{font-family:var(--font-body);}
+:focus-visible{outline:3px solid var(--ember);outline-offset:2px;}
+
+/* ---------- layout shell ---------- */
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px;}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  background:linear-gradient(180deg,var(--sea-deep) 0%,var(--sea) 62%,var(--bg) 100%);
+  color:#F4F6EF;
+  padding:40px 20px 110px;
+  overflow:hidden;
+}
+.hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:2;}
+.eyebrow{
+  font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#CFE3E9;font-weight:600;
+}
+.hero h1{font-size:clamp(2rem,5vw,2.9rem);color:#FFF8EC;margin-top:10px;}
+.hero p.tagline{font-family:var(--font-latin);font-style:italic;font-size:1.2rem;color:#EADFC5;margin-top:10px;}
+.volcano{position:absolute;right:-40px;bottom:-10px;width:340px;opacity:.9;z-index:1;}
+.namebar{
+  margin-top:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+  border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  backdrop-filter:blur(2px);
+}
+.namebar label{font-weight:600;font-size:.95rem;color:#F4F6EF;}
+.namebar input{
+  flex:1;min-width:180px;background:#F4F6EF;border:none;border-radius:8px;
+  padding:9px 12px;font-size:1rem;color:var(--ink);font-family:var(--font-body);
+}
+.howto{display:grid;gap:10px;margin-top:14px;font-size:.92rem;color:#E7EEE4;}
+.howto b{color:#FFF8EC;}
+
+/* ---------- trail nav ---------- */
+.trail{
+  position:sticky;top:0;z-index:50;background:rgba(234,241,243,.92);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.trail-inner{
+  max-width:860px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 20px;
+  scrollbar-width:thin;
+}
+.trail-step{
+  flex:0 0 auto;display:flex;align-items:center;gap:6px;border:none;background:transparent;
+  padding:6px 10px;border-radius:999px;cursor:pointer;color:var(--ink-soft);font-size:.82rem;font-weight:600;
+  white-space:nowrap;
+}
+.trail-step .dot{
+  width:20px;height:20px;border-radius:50%;background:var(--surface);border:2px solid var(--sea);
+  display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--sea-deep);flex:0 0 auto;
+}
+.trail-step.current{background:var(--sea-deep);color:#fff;}
+.trail-step.current .dot{background:var(--ember);border-color:var(--ember);color:#fff;}
+.trail-step.done .dot{background:var(--success);border-color:var(--success);color:#fff;}
+
+/* ---------- stations ---------- */
+main{padding-top:18px;}
+.station{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:26px 26px 30px;margin:26px 0;scroll-margin-top:66px;
+}
+.station-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap;}
+.station-num{
+  font-family:var(--font-display);color:var(--ember);font-size:1.1rem;font-weight:700;
+}
+.station h2{font-size:1.5rem;color:var(--sea-deep);}
+.instruction{color:var(--ink-soft);margin:6px 0 20px;max-width:62ch;}
+.card-grid{display:grid;gap:16px;}
+
+/* sentence / item card (composed as one repeated object) */
+.item-card{
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+}
+.item-card .item-index{
+  display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+  background:var(--sea-deep);color:#fff;font-weight:700;font-size:.85rem;margin-right:10px;
+}
+.sentence-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px;}
+.translation-hint{color:var(--ink-soft);font-size:.88rem;margin:2px 0 14px;}
+
+/* chips & slots */
+.chip{
+  display:inline-flex;align-items:center;cursor:grab;touch-action:none;user-select:none;
+  background:var(--surface);border:1.5px solid var(--sea);border-radius:999px;
+  padding:7px 14px;font-size:.95rem;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.04);
+}
+.chip:active{cursor:grabbing;}
+.chip.dragging{box-shadow:0 8px 18px rgba(0,0,0,.18);}
+.chip.locked{cursor:default;border-color:var(--success);background:var(--success-soft);}
+.chip.wrong-flash{animation:shake .35s;}
+@keyframes shake{25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.chip-placeholder{display:inline-block;border-radius:999px;border:1.5px dashed var(--line);}
+.chip.used{opacity:.5;cursor:default;}
+.chip.used::after{content:"✓";margin-left:6px;color:var(--success);font-weight:700;}
+.chip-ref{
+  display:inline-flex;align-items:center;background:var(--surface-sand);border:1.5px solid var(--sand);
+  border-radius:999px;padding:7px 14px;font-size:.95rem;color:#7A5A20;
+}
+
+.slot{
+  display:inline-flex;align-items:center;justify-content:center;min-width:170px;min-height:38px;
+  border:2px dashed var(--sea);border-radius:999px;padding:4px 14px;background:var(--bg-deep);
+  color:var(--ink-soft);font-size:.85rem;gap:6px;vertical-align:middle;
+}
+.slot .slot-label{opacity:.85;}
+.slot.hover{border-color:var(--ember);background:var(--ember-soft);}
+.slot.filled{border-style:solid;}
+.slot.filled.correct{border-color:var(--success);background:var(--success-soft);}
+.slot-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px;}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.bank-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);font-weight:600;margin-top:14px;}
+
+/* clickable tokens (circle / bold / highlight) */
+.token{cursor:pointer;border-radius:6px;padding:1px 3px;}
+.token:hover{background:var(--ember-soft);}
+.token.active.circle{box-shadow:inset 0 0 0 2px var(--ember);border-radius:999px;padding:1px 8px;}
+.token.active.bold{font-weight:800;color:var(--sea-deep);text-decoration:underline wavy var(--ember);}
+.token.active.highlight{background:var(--ember-soft);border-radius:4px;}
+
+/* text inputs */
+.field{display:flex;flex-direction:column;gap:4px;margin-top:10px;max-width:420px;}
+.field label{font-size:.85rem;color:var(--ink-soft);font-weight:600;}
+.field input[type=text],.field textarea{
+  font-family:var(--font-body);font-size:1rem;border:1.5px solid var(--line);border-radius:10px;
+  padding:9px 12px;background:var(--surface);color:var(--ink);
+}
+.field input[type=text]:focus,.field textarea:focus{border-color:var(--ember);}
+.field.correct input,.field.correct textarea{border-color:var(--success);background:var(--success-soft);}
+.field.wrong input,.field.wrong textarea{border-color:var(--danger);background:var(--danger-soft);}
+textarea{resize:vertical;min-height:70px;width:100%;}
+
+/* mini verb table */
+.verb-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;overflow-x:auto;display:block;}
+.verb-table table{width:100%;border-collapse:separate;border-spacing:0;}
+.verb-table th{text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);padding:6px 10px;border-bottom:1px solid var(--line);}
+.verb-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle;}
+.verb-table td.example{color:var(--ink-soft);font-style:italic;}
+.verb-table input{width:130px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;font-family:var(--font-body);font-size:1rem;background:var(--surface);color:var(--ink);}
+.verb-table td.correct input{border-color:var(--success);background:var(--success-soft);}
+.verb-table td.wrong input{border-color:var(--danger);background:var(--danger-soft);}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--sea-deep);background:var(--surface);
+  color:var(--sea-deep);font-weight:600;font-size:.88rem;border-radius:999px;padding:8px 16px;cursor:pointer;
+}
+.btn:hover{background:var(--sea-deep);color:#fff;}
+.btn.primary{background:var(--ember);border-color:var(--ember);color:#fff;}
+.btn.primary:hover{background:#A84E13;}
+details.help{margin-top:14px;}
+details.help>summary{
+  cursor:pointer;color:var(--sea-deep);font-weight:600;font-size:.88rem;list-style:none;
+  display:inline-flex;align-items:center;gap:6px;
+}
+details.help>summary::-webkit-details-marker{display:none;}
+details.help>summary::before{content:"🏺";}
+details.help[open]>summary::before{content:"📜";}
+.help-box{margin-top:8px;background:var(--surface-sand);border:1px solid var(--sand);border-radius:10px;padding:12px 16px;font-size:.92rem;color:var(--ink);}
+.help-box a{text-decoration:underline;}
+
+.vocab{background:var(--surface-sand);border:1px solid var(--sand);border-radius:12px;padding:14px 18px;margin-top:16px;}
+.vocab h3{font-family:var(--font-body);font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:#7A5A20;margin-bottom:8px;}
+.vocab ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 16px;font-size:.88rem;}
+.vocab li .latin{color:#7A5A20;}
+
+/* ---------- choice row (conjugue / décline) ---------- */
+/* ---------- declension table ---------- */
+.decl-table{overflow-x:auto;margin-top:4px;}
+.decl-table table{width:100%;border-collapse:separate;border-spacing:0;font-size:.9rem;}
+.decl-table th,.decl-table td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;}
+.decl-table th{color:var(--sea-deep);font-weight:700;font-size:.82rem;}
+.decl-table th .small{font-weight:400;font-style:normal;color:var(--ink-soft);font-size:.78rem;}
+.decl-table tr.group-row td{
+  background:var(--bg-deep);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--ink-soft);border-bottom:none;
+}
+.decl-table td.declcell{cursor:pointer;border-radius:6px;}
+.decl-table td.declcell:hover{background:var(--bg-deep);}
+.decl-table td.declcell.selected{background:var(--ember-soft);font-weight:700;}
+
+/* waypoint / checkpoint */
+.waypoint{
+  margin:22px 0;border:2px dashed var(--ember);border-radius:16px;padding:18px 22px;background:var(--ember-soft);
+  display:flex;gap:14px;align-items:flex-start;scroll-margin-top:66px;
+}
+.waypoint .flag{font-size:1.6rem;line-height:1;}
+.waypoint h3{font-family:var(--font-body);font-size:1.05rem;color:#7A3A10;}
+.waypoint p{margin:4px 0 10px;color:#5C3A1C;font-size:.92rem;}
+.corrige{display:none;margin-top:8px;background:var(--surface);border-radius:10px;padding:12px 16px;font-size:.88rem;color:var(--ink);}
+.corrige.show{display:block;}
+.corrige dt{font-weight:700;color:var(--sea-deep);margin-top:8px;}
+.corrige dd{margin:2px 0 0;}
+
+.finish{
+  text-align:center;background:linear-gradient(180deg,var(--sea) 0%,var(--sea-deep) 100%);color:#FFF8EC;
+  border-radius:18px;padding:40px 24px;margin:34px 0 0;
+}
+.finish h2{color:#FFF8EC;font-size:1.8rem;}
+.finish .stars{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px;}
+.finish .stars span{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;
+  padding:8px 16px;font-size:.88rem;
+}
+</style>
+
+<div class="hero">
+  <svg class="volcano" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0,220 L95,60 L120,95 L150,40 L185,100 L300,220 Z" fill="#163549" opacity=".55"/>
+    <path d="M150,40 C158,25 150,10 165,0 C160,14 170,18 166,30 C178,26 182,36 174,46 L150,40 Z" fill="#8a9aa3" opacity=".6"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="eyebrow">Latin 3e · Séquence « La catastrophe de Pompéi »</div>
+    <h1>Le sentier de l'ablatif absolu</h1>
+    <p class="tagline">Vesuvio fumante… — je manipule pour comprendre.</p>
+    <div class="howto">
+      <div><b>Pour glisser :</b> clique (ou touche) une étiquette et fais-la glisser jusqu'au cadre en pointillés. Si ce n'est pas la bonne réponse, elle revient à sa place.</div>
+      <div><b>Pour écrire :</b> clique dans un champ et tape ta réponse. <b>Pour entourer un mot :</b> clique-le.</div>
+      <div><b>Ton travail est gardé</b> dans ce navigateur : tu peux fermer la page et revenir plus tard.</div>
+    </div>
+    <div class="namebar">
+      <label for="studentName">Prénom(s) :</label>
+      <input type="text" id="studentName" placeholder="Écris ton prénom ici">
+    </div>
+  </div>
+</div>
+
+<nav class="trail" aria-label="Étapes du chantier">
+  <div class="trail-inner" id="trailInner">
+    <button class="trail-step" data-target="step1"><span class="dot">1</span>Quand ?</button>
+    <button class="trail-step" data-target="step2"><span class="dot">2</span>Les verbes</button>
+    <button class="trail-step" data-target="stepDecl"><span class="dot">3</span>Déclinaison</button>
+    <button class="trail-step" data-target="step3"><span class="dot">4</span>Sujet &amp; cas</button>
+    <button class="trail-step" data-target="step4"><span class="dot">5</span>Je retiens</button>
+    <button class="trail-step" data-target="step5"><span class="dot">6</span>Participes</button>
+    <button class="trail-step" data-target="step6"><span class="dot">7</span>Je traduis</button>
+    <button class="trail-step" data-target="step7"><span class="dot">8</span>J'écris</button>
+  </div>
+</nav>
+
+<div class="wrap">
+<main>
+
+  <!-- ===================== STEP 1 ===================== -->
+  <section class="station" id="step1">
+    <div class="station-head"><span class="station-num">I</span><h2>Les groupes de mots</h2></div>
+    <p class="instruction">Dans chaque phrase, un groupe de mots répond à la question « <b>Quand ?</b> ». Glisse-le dans le cadre « Quand ? » qui suit la phrase.</p>
+    <div class="card-grid">
+
+      <div class="item-card">
+        <div class="sentence-row latin">
+          <span class="item-index">1</span>
+          <span class="chip latin" data-id="s1-a">Pompeiani</span>
+          <span class="chip latin" data-id="s1-correct">Vesuvio fumante,</span>
+          <span class="chip latin" data-id="s1-b">ex urbe</span>
+          <span class="chip latin" data-id="s1-c">celeriter</span>
+          <span class="chip latin" data-id="s1-d">fugerunt.</span>
+        </div>
+        <p class="translation-hint">« Pendant que le Vésuve fumait, les Pompéiens s'enfuirent rapidement de la ville. »</p>
+        <div class="slot-row"><span class="slot" id="slot-s1" data-accept="s1-correct"><span class="slot-label">Quand ?</span></span></div>
+      </div>
+
+      <div class="item-card">
+        <div class="sentence-row latin">
+          <span class="item-index">2</span>
+          <span class="chip latin" data-id="s2-a">Cinis</span>
+          <span class="chip latin" data-id="s2-b">in naves Romanas</span>
+          <span class="chip latin" data-id="s2-c">cadebat,</span>
+          <span class="chip latin" data-id="s2-correct">Plinio navigante.</span>
+        </div>
+        <p class="translation-hint">« Pendant que Pline naviguait, la cendre tombait sur les navires romains. »</p>
+        <div class="slot-row"><span class="slot" id="slot-s2" data-accept="s2-correct"><span class="slot-label">Quand ?</span></span></div>
+      </div>
+
+      <div class="item-card">
+        <div class="sentence-row latin">
+          <span class="item-index">3</span>
+          <span class="chip latin" data-id="s3-correct">Pompeianis dormientibus,</span>
+          <span class="chip latin" data-id="s3-a">terra</span>
+          <span class="chip latin" data-id="s3-b">magno cum fragore</span>
+          <span class="chip latin" data-id="s3-c">tremebat.</span>
+        </div>
+        <p class="translation-hint">« Pendant que les Pompéiens dormaient, la terre tremblait avec un grand fracas. »</p>
+        <div class="slot-row"><span class="slot" id="slot-s3" data-accept="s3-correct"><span class="slot-label">Quand ?</span></span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="waypoint" id="cp1">
+    <div class="flag">🚩</div>
+    <div>
+      <h3>Point de contrôle 1</h3>
+      <p>Les trois cadres sont-ils verts ? Vérifie seul(e) avec le bouton ci-dessous.</p>
+      <button class="btn" data-corrige="corrige1">Comparer avec la correction</button>
+      <div class="corrige" id="corrige1">
+        <dt>Les trois groupes « Quand ? »</dt>
+        <dd class="latin">Vesuvio fumante, (au milieu) · Plinio navigante. (à la fin) · Pompeianis dormientibus, (au début)</dd>
+        <dt>Le piège</dt>
+        <dd>« ex urbe », « in naves Romanas » et « magno cum fragore » répondent à « Où ? » ou « Comment ? », pas à « Quand ? ».</dd>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== STEP 2 ===================== -->
+  <section class="station" id="step2">
+    <div class="station-head"><span class="station-num">II</span><h2>Les verbes : je classe les temps</h2></div>
+    <p class="instruction">Les compléments que tu as relevés dans l'atelier 1 sont reproduits ici. Clique sur le verbe pour le sélectionner, puis traduis-le en français en respectant la forme comportant la marque « -ant » comme en latin. Glisse ensuite la bonne étiquette de mode et de temps dans le cadre (aide-toi du <a href="https://www.ortholud.com/conjugaison.html" onclick="window.open(this.href,'conjugueur','width=900,height=700');return false;">conjugueur en ligne</a> au besoin).</p>
+    <div class="card-grid" id="step2-items">
+
+      <div class="item-card" data-item="v1">
+        <div class="sentence-row latin">
+          <span class="item-index">1</span>
+          <span class="token circle" data-group="v1" data-correct="false">Vesuvio</span>
+          <span class="token circle" data-group="v1" data-correct="true">fumante</span>
+        </div>
+        <div class="field" data-check="translation" data-answers="fumant,fumante">
+          <label>Traduction du verbe en français, à la même forme :</label>
+          <input type="text">
+        </div>
+        <div class="bank-label">Mode et temps</div>
+        <div class="slot-row">
+          <span class="slot" id="slot-v1" data-accept="t1-correct"><span class="slot-label">Mode et temps</span></span>
+        </div>
+        <div class="bank">
+          <span class="chip" data-id="t1-correct">participe présent</span>
+          <span class="chip" data-id="t1-d1">indicatif imparfait</span>
+          <span class="chip" data-id="t1-d2">indicatif présent</span>
+          <span class="chip" data-id="t1-d3">infinitif présent</span>
+        </div>
+      </div>
+
+      <div class="item-card" data-item="v2">
+        <div class="sentence-row latin">
+          <span class="item-index">2</span>
+          <span class="token circle" data-group="v2" data-correct="false">Plinio</span>
+          <span class="token circle" data-group="v2" data-correct="true">navigante</span>
+        </div>
+        <div class="field" data-check="translation" data-answers="naviguant">
+          <label>Traduction du verbe en français, à la même forme :</label>
+          <input type="text">
+        </div>
+        <div class="bank-label">Mode et temps</div>
+        <div class="slot-row">
+          <span class="slot" id="slot-v2" data-accept="t2-correct"><span class="slot-label">Mode et temps</span></span>
+        </div>
+        <div class="bank">
+          <span class="chip" data-id="t2-d1">indicatif présent</span>
+          <span class="chip" data-id="t2-correct">participe présent</span>
+          <span class="chip" data-id="t2-d2">participe passé</span>
+          <span class="chip" data-id="t2-d3">indicatif imparfait</span>
+        </div>
+      </div>
+
+      <div class="item-card" data-item="v3">
+        <div class="sentence-row latin">
+          <span class="item-index">3</span>
+          <span class="token circle" data-group="v3" data-correct="false">Pompeianis</span>
+          <span class="token circle" data-group="v3" data-correct="true">dormientibus</span>
+        </div>
+        <div class="field" data-check="translation" data-answers="dormant">
+          <label>Traduction du verbe en français, à la même forme :</label>
+          <input type="text">
+        </div>
+        <div class="bank-label">Mode et temps</div>
+        <div class="slot-row">
+          <span class="slot" id="slot-v3" data-accept="t3-correct"><span class="slot-label">Mode et temps</span></span>
+        </div>
+        <div class="bank">
+          <span class="chip" data-id="t3-d1">infinitif présent</span>
+          <span class="chip" data-id="t3-d2">indicatif imparfait</span>
+          <span class="chip" data-id="t3-correct">participe présent</span>
+          <span class="chip" data-id="t3-d3">indicatif présent</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== STEP DÉCLINAISON ===================== -->
+  <section class="station" id="stepDecl">
+    <div class="station-head"><span class="station-num">III</span><h2>Le participe se décline</h2></div>
+    <p class="instruction">Tu viens de reconnaître un participe présent. Ce participe ne se conjugue pas comme un verbe (il n'a pas de personne) : il se décline comme un adjectif, en s'accordant en genre, en nombre et en cas avec le nom auquel il se rapporte.</p>
+    <div class="item-card">
+      <p class="instruction" style="margin:0">C'est un adjectif de la <b>2e classe</b> (3e déclinaison) : une seule terminaison pour le masculin et le féminin au nominatif singulier, comme <span class="latin">ingens</span> ou <span class="latin">prudens</span>.</p>
+    </div>
+
+    <div class="item-card">
+      <p class="instruction" style="margin:0 0 10px">Dans la colonne « participe présent », clique sur les deux formes que tu as déjà rencontrées dans les phrases de l'étape I.</p>
+      <div class="decl-table">
+        <table>
+          <thead>
+            <tr><th>Cas</th><th class="latin">prudens, prudentis<br><span class="small">(adjectif ordinaire)</span></th><th class="latin">amans, amantis<br><span class="small">(participe présent)</span></th></tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="3">Singulier</td></tr>
+            <tr><td>nominatif</td><td class="latin">prudens</td><td class="latin declcell" data-decl="nom-sg">amans</td></tr>
+            <tr><td>vocatif</td><td class="latin">prudens</td><td class="latin declcell" data-decl="voc-sg">amans</td></tr>
+            <tr><td>accusatif</td><td class="latin">prudentem</td><td class="latin declcell" data-decl="acc-sg">amantem</td></tr>
+            <tr><td>génitif</td><td class="latin">prudentis</td><td class="latin declcell" data-decl="gen-sg">amantis</td></tr>
+            <tr><td>datif</td><td class="latin">prudenti</td><td class="latin declcell" data-decl="dat-sg">amanti</td></tr>
+            <tr><td>ablatif</td><td class="latin">prudenti</td><td class="latin declcell" data-decl="abl-sg">amant<b>e</b></td></tr>
+            <tr class="group-row"><td colspan="3">Pluriel</td></tr>
+            <tr><td>nominatif</td><td class="latin">prudentes</td><td class="latin declcell" data-decl="nom-pl">amantes</td></tr>
+            <tr><td>vocatif</td><td class="latin">prudentes</td><td class="latin declcell" data-decl="voc-pl">amantes</td></tr>
+            <tr><td>accusatif</td><td class="latin">prudentes</td><td class="latin declcell" data-decl="acc-pl">amantes</td></tr>
+            <tr><td>génitif</td><td class="latin">prudentium</td><td class="latin declcell" data-decl="gen-pl">amantium</td></tr>
+            <tr><td>datif</td><td class="latin">prudentibus</td><td class="latin declcell" data-decl="dat-pl">amantibus</td></tr>
+            <tr><td>ablatif</td><td class="latin">prudentibus</td><td class="latin declcell" data-decl="abl-pl">amantibus</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STEP 3 ===================== -->
+  <section class="station" id="step3">
+    <div class="station-head"><span class="station-num">IV</span><h2>Le sujet et son cas</h2></div>
+    <p class="instruction">Pour chaque groupe, clique sur le sujet du verbe pour le mettre en gras, puis glisse l'étiquette du bon cas dans le cadre. Tu peux vérifier le modèle de déclinaison du mot en cherchant dans le <a href="https://gaffiot.fr/" onclick="window.open(this.href,'gaffiot','width=900,height=700');return false;">dictionnaire (Gaffiot)</a>.</p>
+    <div class="card-grid">
+
+      <div class="item-card" data-item="c1">
+        <div class="sentence-row latin">
+          <span class="item-index">1</span>
+          <span class="token bold" data-group="c1" data-correct="true">Vesuvio</span>
+          <span class="token bold" data-group="c1" data-correct="false">fumante</span>
+        </div>
+        <div class="slot-row"><span class="slot" id="slot-c1" data-accept="c1-ablatif"><span class="slot-label">Cas</span></span></div>
+        <div class="bank">
+          <span class="chip" data-id="c1-nominatif">nominatif</span><span class="chip" data-id="c1-vocatif">vocatif</span>
+          <span class="chip" data-id="c1-accusatif">accusatif</span><span class="chip" data-id="c1-genitif">génitif</span>
+          <span class="chip" data-id="c1-datif">datif</span><span class="chip" data-id="c1-ablatif">ablatif</span>
+        </div>
+      </div>
+
+      <div class="item-card" data-item="c2">
+        <div class="sentence-row latin">
+          <span class="item-index">2</span>
+          <span class="token bold" data-group="c2" data-correct="true">Plinio</span>
+          <span class="token bold" data-group="c2" data-correct="false">navigante</span>
+        </div>
+        <div class="slot-row"><span class="slot" id="slot-c2" data-accept="c2-ablatif"><span class="slot-label">Cas</span></span></div>
+        <div class="bank">
+          <span class="chip" data-id="c2-genitif">génitif</span><span class="chip" data-id="c2-ablatif">ablatif</span>
+          <span class="chip" data-id="c2-nominatif">nominatif</span><span class="chip" data-id="c2-datif">datif</span>
+          <span class="chip" data-id="c2-accusatif">accusatif</span><span class="chip" data-id="c2-vocatif">vocatif</span>
+        </div>
+      </div>
+
+      <div class="item-card" data-item="c3">
+        <div class="sentence-row latin">
+          <span class="item-index">3</span>
+          <span class="token bold" data-group="c3" data-correct="true">Pompeianis</span>
+          <span class="token bold" data-group="c3" data-correct="false">dormientibus</span>
+        </div>
+        <div class="slot-row"><span class="slot" id="slot-c3" data-accept="c3-ablatif"><span class="slot-label">Cas</span></span></div>
+        <div class="bank">
+          <span class="chip" data-id="c3-accusatif">accusatif</span><span class="chip" data-id="c3-ablatif">ablatif</span>
+          <span class="chip" data-id="c3-vocatif">vocatif</span><span class="chip" data-id="c3-nominatif">nominatif</span>
+          <span class="chip" data-id="c3-genitif">génitif</span><span class="chip" data-id="c3-datif">datif</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="field" data-check="free" style="max-width:62ch">
+      <label>Pourquoi le cas employé ici est-il surprenant pour un sujet ?</label>
+      <textarea placeholder="Écris ta réponse…"></textarea>
+    </div>
+  </section>
+
+  <div class="waypoint" id="cp2">
+    <div class="flag">🚩</div>
+    <div>
+      <h3>Point de contrôle 2</h3>
+      <p>Appelle ton professeur pour qu'il vérifie les étapes II, III et IV — ou compare seul(e) avec la correction.</p>
+      <button class="btn" data-corrige="corrige2">Comparer avec la correction</button>
+      <div class="corrige" id="corrige2">
+        <dt>Mode et temps</dt><dd>Les trois verbes (fumante, navigante, dormientibus) sont des <b>participes présents</b>.</dd>
+        <dt>Déclinaison</dt><dd>Le participe présent ne se conjugue pas : il se <b>décline</b>, comme un adjectif de 2e classe. Dans le tableau, les formes déjà rencontrées sont <b>amante</b> (ablatif singulier) et <b>amantibus</b> (ablatif pluriel).</dd>
+        <dt>Sujet et cas</dt><dd>Vesuvio, Plinio, Pompeianis sont tous à l'<b>ablatif</b> : c'est la terminaison du participe (-e, -ibus) qui le prouve, pas un nominatif.</dd>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== STEP 4 ===================== -->
+  <section class="station" id="step4">
+    <div class="station-head"><span class="station-num">V</span><h2>Ce que je retiens</h2></div>
+    <p class="instruction">Explique avec tes propres mots ce qu'est un ablatif absolu.</p>
+    <div class="item-card">
+      <div class="bank-label">Mots à utiliser</div>
+      <div class="bank">
+        <span class="chip-ref">participe présent</span>
+        <span class="chip-ref">sujet</span>
+        <span class="chip-ref">ablatif</span>
+        <span class="chip-ref">complément circonstanciel</span>
+      </div>
+      <div class="field" data-check="free" style="max-width:100%;margin-top:16px">
+        <label>Ce que je retiens :</label>
+        <textarea id="step4-rule" placeholder="Un ablatif absolu, c'est…" style="min-height:120px"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <div class="waypoint" id="cp3">
+    <div class="flag">🚩</div>
+    <div>
+      <h3>Point de contrôle 3</h3>
+      <p>Appelle ton professeur pour qu'il vérifie ta règle avant de continuer.</p>
+    </div>
+  </div>
+
+  <!-- ===================== STEP 5 ===================== -->
+  <section class="station" id="step5">
+    <div class="station-head"><span class="station-num">VI</span><h2>Les participes présents à l'ablatif</h2></div>
+    <p class="instruction">Pour chaque verbe, écris le participe présent à l'ablatif, au singulier puis au pluriel.</p>
+    <div class="verb-table">
+      <table>
+        <thead><tr><th>Verbe</th><th>Ablatif singulier</th><th>Ablatif pluriel</th></tr></thead>
+        <tbody>
+          <tr><td class="example latin">amo, -as, -are (aimer) — exemple</td><td class="example">amante</td><td class="example">amantibus</td></tr>
+          <tr data-row="p1"><td class="latin">navigo, -as, -are (naviguer)</td>
+            <td><input type="text" data-check="field" data-answers="navigante"></td>
+            <td><input type="text" data-check="field" data-answers="navigantibus"></td></tr>
+          <tr data-row="p2"><td class="latin">fleo, -es, -ere (pleurer)</td>
+            <td><input type="text" data-check="field" data-answers="flente"></td>
+            <td><input type="text" data-check="field" data-answers="flentibus"></td></tr>
+          <tr data-row="p3"><td class="latin">scribo, -is, -ere (écrire)</td>
+            <td><input type="text" data-check="field" data-answers="scribente"></td>
+            <td><input type="text" data-check="field" data-answers="scribentibus"></td></tr>
+          <tr data-row="p4"><td class="latin">dormio, -is, -ire (dormir)</td>
+            <td><input type="text" data-check="field" data-answers="dormiente"></td>
+            <td><input type="text" data-check="field" data-answers="dormientibus"></td></tr>
+          <tr data-row="p5"><td class="latin">fugio, -is, -ere (fuir)</td>
+            <td><input type="text" data-check="field" data-answers="fugiente"></td>
+            <td><input type="text" data-check="field" data-answers="fugientibus"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <button class="btn primary" id="checkStep5" style="margin-top:14px">Je vérifie le tableau</button>
+    <p id="step5status" style="margin:10px 0 0;font-weight:600;"></p>
+    <details class="help">
+      <summary>Indice</summary>
+      <div class="help-box">Le participe présent se forme sur le radical du verbe + <span class="latin">-ns</span> (on enlève <span class="latin">-re</span> de l'infinitif : <span class="latin">ama-re → amans</span>). À l'ablatif : <span class="latin">-nte</span> au singulier, <span class="latin">-ntibus</span> au pluriel. Pour les verbes en <span class="latin">-io</span> et en <span class="latin">-ire</span>, on intercale <span class="latin">-ie-</span>.</div>
+    </details>
+  </section>
+
+  <!-- ===================== STEP 6 ===================== -->
+  <section class="station" id="step6">
+    <div class="station-head"><span class="station-num">VII</span><h2>Je traduis des phrases latines</h2></div>
+    <p class="instruction">Clique sur l'ablatif absolu de chaque phrase pour le repérer, puis traduis toute la phrase. Plusieurs traductions sont possibles pour l'ablatif absolu : « alors que… », « pendant que… », « comme… », « en même temps que… ». Le vocabulaire et un indice se trouvent en bas de cette étape.</p>
+    <div class="card-grid">
+
+      <div class="item-card">
+        <div class="sentence-row latin">
+          <span class="item-index">1</span>
+          <span class="token highlight" data-group="h1" data-correct="true">Plinio dormiente,</span>
+          <span class="token highlight" data-group="h1" data-correct="false">servi nubem magnam videbant.</span>
+        </div>
+        <div class="field" data-check="free"><label>Ma traduction :</label><textarea id="step6-t1"></textarea></div>
+        <button class="btn" data-reveal="rev1">Voir une traduction possible</button>
+        <div class="corrige" id="rev1"><dd>« Comme Pline dormait, les esclaves voyaient un grand nuage. »</dd></div>
+      </div>
+
+      <div class="item-card">
+        <div class="sentence-row latin">
+          <span class="item-index">2</span>
+          <span class="token highlight" data-group="h2" data-correct="true">Matribus clamantibus,</span>
+          <span class="token highlight" data-group="h2" data-correct="false">cinis in vias cadebat.</span>
+        </div>
+        <div class="field" data-check="free"><label>Ma traduction :</label><textarea id="step6-t2"></textarea></div>
+        <button class="btn" data-reveal="rev2">Voir une traduction possible</button>
+        <div class="corrige" id="rev2"><dd>« Alors que les mères criaient, la cendre tombait sur les rues. »</dd></div>
+      </div>
+
+      <div class="item-card">
+        <div class="sentence-row latin">
+          <span class="item-index">3</span>
+          <span class="token highlight" data-group="h3" data-correct="true">Nautis navigantibus,</span>
+          <span class="token highlight" data-group="h3" data-correct="false">mons ignem emittebat.</span>
+        </div>
+        <div class="field" data-check="free"><label>Ma traduction :</label><textarea id="step6-t3"></textarea></div>
+        <button class="btn" data-reveal="rev3">Voir une traduction possible</button>
+        <div class="corrige" id="rev3"><dd>« Pendant que les marins naviguaient, la montagne lançait du feu. »</dd></div>
+      </div>
+
+    </div>
+    <div class="vocab">
+      <h3>Vocabulaire</h3>
+      <ul>
+        <li><span class="latin">cado, -is, -ere, cecidi, casum</span> : tomber</li>
+        <li><span class="latin">cinis, cineris</span> m. : cendre</li>
+        <li><span class="latin">clamo, -as, -are</span> : crier</li>
+        <li><span class="latin">dormio, -is, -ire</span> : dormir</li>
+        <li><span class="latin">emitto, -is, -ere</span> : lancer</li>
+        <li><span class="latin">ignis, ignis</span> m. : feu</li>
+        <li><span class="latin">in</span> + acc. : sur</li>
+        <li><span class="latin">magnus, -a, -um</span> : grand</li>
+        <li><span class="latin">mater, matris</span> f. : mère</li>
+        <li><span class="latin">mons, montis</span> m. : montagne</li>
+        <li><span class="latin">nauta, nautae</span> m. : marin</li>
+        <li><span class="latin">navigo, -as, -are</span> : naviguer</li>
+        <li><span class="latin">nubes, nubis</span> f. : nuage</li>
+        <li><span class="latin">servus, servi</span> m. : esclave</li>
+        <li><span class="latin">via, viae</span> f. : rue</li>
+        <li><span class="latin">video, -es, -ere</span> : voir</li>
+      </ul>
+    </div>
+    <details class="help"><summary>Indice</summary><div class="help-box">L'ablatif absolu n'est pas toujours en tête de phrase : cherche d'abord le participe présent.</div></details>
+  </section>
+
+  <!-- ===================== STEP 7 ===================== -->
+  <section class="station" id="step7">
+    <div class="station-head"><span class="station-num">VIII</span><h2>J'écris des ablatifs absolus</h2></div>
+    <p class="instruction">Pour chaque phrase, glisse le nom puis le participe à l'ablatif dans les deux cadres : le reste de la phrase latine est déjà écrit.</p>
+    <div class="card-grid">
+
+      <div class="item-card">
+        <p><span class="item-index">1</span>« Les soldats attendaient pendant que Pline écrivait. »</p>
+        <p class="latin">Milites exspectabant, <span class="slot" id="slot-w1n" data-accept="w1-nom-ablatif"><span class="slot-label">nom</span></span> <span class="slot" id="slot-w1p" data-accept="w1-part-ablatif"><span class="slot-label">participe</span></span>.</p>
+        <div class="bank">
+          <span class="chip latin" data-id="w1-nom-nominatif">Plinius</span><span class="chip latin" data-id="w1-nom-accusatif">Plinium</span><span class="chip latin" data-id="w1-nom-ablatif">Plinio</span>
+          <span class="chip latin" data-id="w1-part-nominatif">scribens</span><span class="chip latin" data-id="w1-part-accusatif">scribentem</span><span class="chip latin" data-id="w1-part-ablatif">scribente</span>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <p><span class="item-index">2</span>« Pendant que les enfants pleuraient, la mère préparait le dîner. »</p>
+        <p class="latin"><span class="slot" id="slot-w2n" data-accept="w2-nom-ablatif"><span class="slot-label">nom</span></span> <span class="slot" id="slot-w2p" data-accept="w2-part-ablatif"><span class="slot-label">participe</span></span>, mater cenam parabat.</p>
+        <div class="bank">
+          <span class="chip latin" data-id="w2-nom-nominatif">Pueri</span><span class="chip latin" data-id="w2-nom-genitif">Puerorum</span><span class="chip latin" data-id="w2-nom-ablatif">Pueris</span>
+          <span class="chip latin" data-id="w2-part-nominatif">flentes</span><span class="chip latin" data-id="w2-part-genitif">flentium</span><span class="chip latin" data-id="w2-part-ablatif">flentibus</span>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <p><span class="item-index">3</span>« Les habitants fuyaient pendant que la montagne tremblait. »</p>
+        <p class="latin">Incolae fugiebant, <span class="slot" id="slot-w3n" data-accept="w3-nom-ablatif"><span class="slot-label">nom</span></span> <span class="slot" id="slot-w3p" data-accept="w3-part-ablatif"><span class="slot-label">participe</span></span>.</p>
+        <div class="bank">
+          <span class="chip latin" data-id="w3-nom-nominatif">mons</span><span class="chip latin" data-id="w3-nom-genitif">montis</span><span class="chip latin" data-id="w3-nom-ablatif">monte</span>
+          <span class="chip latin" data-id="w3-part-nominatif">tremens</span><span class="chip latin" data-id="w3-part-genitif">trementis</span><span class="chip latin" data-id="w3-part-ablatif">tremente</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="vocab">
+      <h3>Vocabulaire</h3>
+      <ul>
+        <li><span class="latin">fleo, -es, -ere, flevi, fletum</span> : pleurer</li>
+        <li><span class="latin">mons, montis</span> m. : montagne</li>
+        <li><span class="latin">Plinius, Plinii</span> m. : Pline</li>
+        <li><span class="latin">puer, pueri</span> m. : enfant</li>
+        <li><span class="latin">scribo, -is, -ere, scripsi, scriptum</span> : écrire</li>
+        <li><span class="latin">tremo, -is, -ere, tremui</span> : trembler</li>
+      </ul>
+    </div>
+    <details class="help"><summary>Indice</summary><div class="help-box">Le nom et le participe de l'ablatif absolu sont tous les deux à l'ablatif : <span class="latin">-e</span> ou <span class="latin">-ibus</span> pour le participe. Attention aux étiquettes au nominatif ou au génitif : ce sont des pièges.</div></details>
+  </section>
+
+  <div class="finish">
+    <h2>Bravo, le sentier est terminé !</h2>
+    <p>Tu sais maintenant :</p>
+    <div class="stars">
+      <span>⭐ repérer un ablatif absolu dans une phrase</span>
+      <span>⭐ reconnaître le participe présent et son sens temporel</span>
+      <span>⭐ former le participe présent à l'ablatif</span>
+      <span>⭐ traduire et composer des phrases avec un ablatif absolu</span>
+    </div>
+    <button class="btn primary" id="downloadFiche" style="margin-top:22px">Télécharger la fiche de synthèse (Word)</button>
+    <p id="downloadStatus" style="margin-top:10px;font-size:.85rem;color:#CFE3E9;min-height:1.2em"></p>
+  </div>
+
+</main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY = "ablatifAbsoluState";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch(e) { state = {}; }
+  function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){} }
+
+  /* ---------- name ---------- */
+  var nameInput = document.getElementById("studentName");
+  if (state.name) nameInput.value = state.name;
+  nameInput.addEventListener("input", function(){ state.name = nameInput.value; save(); });
+
+  /* ---------- trail nav ---------- */
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".trail-step"));
+  steps.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var target = document.getElementById(btn.dataset.target);
+      if (target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  var sections = steps.map(function(b){ return document.getElementById(b.dataset.target); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var idx = sections.indexOf(entry.target);
+        if (idx === -1) return;
+        if (entry.isIntersecting) {
+          steps.forEach(function(s){ s.classList.remove("current"); });
+          steps[idx].classList.add("current");
+        }
+      });
+    }, {rootMargin:"-40% 0px -50% 0px"});
+    sections.forEach(function(s){ if (s) io.observe(s); });
+  }
+
+  /* ---------- declension table: independent multi-select highlighting ---------- */
+  document.querySelectorAll(".declcell").forEach(function(cell){
+    var key = "decl:" + cell.dataset.decl;
+    if (state[key]) cell.classList.add("selected");
+    cell.addEventListener("click", function(){
+      cell.classList.toggle("selected");
+      state[key] = cell.classList.contains("selected");
+      save();
+    });
+  });
+
+  /* ---------- drag engine ---------- */
+  /* Correct chips are never removed from their sentence or bank: a locked
+     clone is placed in the slot, and the original is simply marked "used". */
+  function markAnswer(slot, chip){
+    var clone = chip.cloneNode(true);
+    clone.removeAttribute("style");
+    clone.classList.remove("dragging");
+    clone.classList.add("locked","correct");
+    slot.innerHTML = "";
+    slot.appendChild(clone);
+    slot.classList.add("filled","correct");
+    chip.classList.add("used");
+  }
+
+  function dropOnSlot(chip, slot, placeholder){
+    var isCorrect = chip.dataset.id === slot.dataset.accept && !slot.classList.contains("filled");
+    if (placeholder && placeholder.parentNode) placeholder.replaceWith(chip);
+    if (isCorrect) {
+      markAnswer(slot, chip);
+      state["slot:" + slot.id] = chip.dataset.id;
+      save();
+    } else {
+      chip.classList.add("wrong-flash");
+      slot.classList.add("hover");
+      setTimeout(function(){ chip.classList.remove("wrong-flash"); slot.classList.remove("hover"); }, 350);
+    }
+  }
+
+  function setupChip(chip){
+    chip.addEventListener("pointerdown", function(e){
+      if (chip.classList.contains("used")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.preventDefault();
+      try { chip.setPointerCapture(e.pointerId); } catch(err){}
+      var rect = chip.getBoundingClientRect();
+      var dx = e.clientX - rect.left, dy = e.clientY - rect.top;
+      var placeholder = document.createElement("span");
+      placeholder.className = "chip-placeholder";
+      placeholder.style.width = rect.width + "px";
+      placeholder.style.height = rect.height + "px";
+      chip.parentNode.insertBefore(placeholder, chip);
+      document.body.appendChild(chip);
+      chip.classList.add("dragging");
+      chip.style.position = "fixed";
+      chip.style.margin = "0";
+      chip.style.width = rect.width + "px";
+      chip.style.left = rect.left + "px";
+      chip.style.top = rect.top + "px";
+      chip.style.zIndex = "1000";
+
+      function findSlot(x,y){
+        chip.style.pointerEvents = "none";
+        var el = document.elementFromPoint(x,y);
+        chip.style.pointerEvents = "";
+        return el ? el.closest(".slot") : null;
+      }
+      function onMove(ev){
+        chip.style.left = (ev.clientX - dx) + "px";
+        chip.style.top = (ev.clientY - dy) + "px";
+        var hovered = document.querySelectorAll(".slot.hover");
+        for (var i=0;i<hovered.length;i++) hovered[i].classList.remove("hover");
+        var slot = findSlot(ev.clientX, ev.clientY);
+        if (slot && !slot.classList.contains("filled")) slot.classList.add("hover");
+      }
+      function onUp(ev){
+        try { chip.releasePointerCapture(e.pointerId); } catch(err){}
+        chip.removeEventListener("pointermove", onMove);
+        chip.removeEventListener("pointerup", onUp);
+        chip.classList.remove("dragging");
+        chip.style.position = ""; chip.style.left = ""; chip.style.top = "";
+        chip.style.zIndex = ""; chip.style.width = ""; chip.style.margin = "";
+        var hovered = document.querySelectorAll(".slot.hover");
+        for (var i=0;i<hovered.length;i++) hovered[i].classList.remove("hover");
+        var slot = findSlot(ev.clientX, ev.clientY);
+        if (slot && !slot.classList.contains("filled")) {
+          dropOnSlot(chip, slot, placeholder);
+        } else if (placeholder.parentNode) {
+          placeholder.replaceWith(chip);
+        }
+      }
+      chip.addEventListener("pointermove", onMove);
+      chip.addEventListener("pointerup", onUp);
+    });
+  }
+  var allChips = document.querySelectorAll(".chip");
+  for (var i=0;i<allChips.length;i++) setupChip(allChips[i]);
+
+  /* restore slot states */
+  var allSlots = document.querySelectorAll(".slot");
+  allSlots.forEach(function(slot){
+    var savedId = state["slot:" + slot.id];
+    if (savedId) {
+      var chip = document.querySelector('.chip[data-id="' + savedId + '"]:not(.used)');
+      if (chip) markAnswer(slot, chip);
+    }
+  });
+
+  /* ---------- click tokens (circle / bold / highlight) ---------- */
+  var tokens = document.querySelectorAll(".token");
+  var groups = {};
+  tokens.forEach(function(tok){
+    var g = tok.dataset.group;
+    groups[g] = groups[g] || [];
+    groups[g].push(tok);
+    var kind = tok.classList.contains("circle") ? "circle" : (tok.classList.contains("bold") ? "bold" : "highlight");
+    tok.classList.add(kind);
+  });
+  Object.keys(groups).forEach(function(g){
+    var key = "tok:" + g;
+    var savedActive = state[key];
+    groups[g].forEach(function(tok, idx){
+      if (savedActive === idx) tok.classList.add("active");
+      tok.addEventListener("click", function(){
+        groups[g].forEach(function(t){ t.classList.remove("active"); });
+        tok.classList.add("active");
+        state[key] = groups[g].indexOf(tok);
+        save();
+      });
+    });
+  });
+
+  /* ---------- free & checked text fields ---------- */
+  function fieldKey(el){
+    var id = el.id;
+    if (!id) {
+      id = "f" + Math.random().toString(36).slice(2);
+      el.id = id;
+    }
+    return "field:" + id;
+  }
+  document.querySelectorAll('input[type="text"], textarea').forEach(function(el){
+    var key = fieldKey(el);
+    if (state[key] !== undefined) el.value = state[key];
+    el.addEventListener("input", function(){ state[key] = el.value; save(); });
+  });
+
+  function normalize(s){
+    return (s || "").trim().toLowerCase()
+      .replace(/[.,;:!?'’]/g, "")
+      .replace(/\s+/g, " ");
+  }
+
+  /* checkpoint corrige toggles */
+  document.querySelectorAll("[data-corrige]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var box = document.getElementById(btn.dataset.corrige);
+      box.classList.toggle("show");
+      btn.textContent = box.classList.contains("show") ? "Masquer la correction" : "Comparer avec la correction";
+    });
+  });
+  document.querySelectorAll("[data-reveal]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var box = document.getElementById(btn.dataset.reveal);
+      box.classList.toggle("show");
+      btn.textContent = box.classList.contains("show") ? "Masquer la traduction" : "Voir une traduction possible";
+    });
+  });
+
+  /* step 2 translation self-check (soft hint, non-blocking) */
+  document.querySelectorAll('.field[data-check="translation"]').forEach(function(field){
+    var input = field.querySelector("input");
+    var answers = field.dataset.answers.split(",").map(normalize);
+    input.addEventListener("blur", function(){
+      if (!input.value.trim()) { field.classList.remove("correct","wrong"); return; }
+      var ok = answers.indexOf(normalize(input.value)) !== -1;
+      field.classList.toggle("correct", ok);
+      field.classList.toggle("wrong", !ok);
+    });
+  });
+
+  /* step 5 verb table check */
+  document.getElementById("checkStep5").addEventListener("click", function(){
+    var allFilled = true, allOk = true;
+    document.querySelectorAll('.verb-table input[data-check="field"]').forEach(function(input){
+      var answers = input.dataset.answers.split(",").map(normalize);
+      var td = input.parentElement;
+      td.classList.remove("correct","wrong");
+      if (!input.value.trim()) { allFilled = false; allOk = false; return; }
+      var ok = answers.indexOf(normalize(input.value)) !== -1;
+      td.classList.toggle("correct", ok);
+      td.classList.toggle("wrong", !ok);
+      if (!ok) allOk = false;
+    });
+    var status = document.getElementById("step5status");
+    if (!allFilled) {
+      status.textContent = "Complète toutes les cases, puis vérifie à nouveau.";
+      status.style.color = "var(--ink-soft)";
+    } else if (allOk) {
+      status.textContent = "Parfait, aucune erreur dans ton tableau !";
+      status.style.color = "var(--success)";
+    } else {
+      status.textContent = "Regarde les cases en rose : il reste au moins une erreur.";
+      status.style.color = "var(--danger)";
+    }
+  });
+
+  /* ---------- tiny in-browser docx writer (zip, store method) ---------- */
+  function crc32(bytes) {
+    if (!crc32.table) {
+      var t = [];
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[n] = c >>> 0;
+      }
+      crc32.table = t;
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = crc32.table[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function makeZip(files) {
+    var enc = new TextEncoder();
+    var localParts = [], centralParts = [], offset = 0;
+    files.forEach(function(f){
+      var nameBytes = enc.encode(f.name);
+      var data = f.data;
+      var crc = crc32(data);
+      var size = data.length;
+
+      var lh = new Uint8Array(30 + nameBytes.length);
+      var ldv = new DataView(lh.buffer);
+      ldv.setUint32(0, 0x04034b50, true);
+      ldv.setUint16(4, 20, true);
+      ldv.setUint16(6, 0, true);
+      ldv.setUint16(8, 0, true);
+      ldv.setUint16(10, 0, true);
+      ldv.setUint16(12, 0, true);
+      ldv.setUint32(14, crc, true);
+      ldv.setUint32(18, size, true);
+      ldv.setUint32(22, size, true);
+      ldv.setUint16(26, nameBytes.length, true);
+      ldv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+      localParts.push(lh, data);
+
+      var ch = new Uint8Array(46 + nameBytes.length);
+      var cdv = new DataView(ch.buffer);
+      cdv.setUint32(0, 0x02014b50, true);
+      cdv.setUint16(4, 20, true);
+      cdv.setUint16(6, 20, true);
+      cdv.setUint16(8, 0, true);
+      cdv.setUint16(10, 0, true);
+      cdv.setUint16(12, 0, true);
+      cdv.setUint16(14, 0, true);
+      cdv.setUint32(16, crc, true);
+      cdv.setUint32(20, size, true);
+      cdv.setUint32(24, size, true);
+      cdv.setUint16(28, nameBytes.length, true);
+      cdv.setUint16(30, 0, true);
+      cdv.setUint16(32, 0, true);
+      cdv.setUint16(34, 0, true);
+      cdv.setUint16(36, 0, true);
+      cdv.setUint32(38, 0, true);
+      cdv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+      centralParts.push(ch);
+
+      offset += lh.length + data.length;
+    });
+
+    var centralSize = centralParts.reduce(function(a, c){ return a + c.length; }, 0);
+    var end = new Uint8Array(22);
+    var edv = new DataView(end.buffer);
+    edv.setUint32(0, 0x06054b50, true);
+    edv.setUint16(4, 0, true);
+    edv.setUint16(6, 0, true);
+    edv.setUint16(8, files.length, true);
+    edv.setUint16(10, files.length, true);
+    edv.setUint32(12, centralSize, true);
+    edv.setUint32(16, offset, true);
+    edv.setUint16(20, 0, true);
+
+    return new Blob(localParts.concat(centralParts).concat([end]), {type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+  }
+
+  /* ---------- docx document.xml builder, filled with the student's live answers ---------- */
+  function xmlEscape(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+  function wRun(text, opts) {
+    opts = opts || {};
+    var rPr = "<w:rPr>";
+    rPr += '<w:rFonts w:ascii="' + (opts.font || "Calibri") + '" w:hAnsi="' + (opts.font || "Calibri") + '"/>';
+    if (opts.b) rPr += "<w:b/>";
+    if (opts.i) rPr += "<w:i/>";
+    rPr += '<w:color w:val="' + (opts.color || "1F2A33") + '"/>';
+    rPr += '<w:sz w:val="' + ((opts.size || 11) * 2) + '"/>';
+    rPr += "</w:rPr>";
+    var lines = String(text == null ? "" : text).split("\n");
+    return lines.map(function(line){ return "<w:r>" + rPr + '<w:t xml:space="preserve">' + xmlEscape(line) + "</w:t></w:r>"; }).join("<w:r><w:br/></w:r>");
+  }
+  function wPara(innerRuns, opts) {
+    opts = opts || {};
+    var pPr = '<w:pPr><w:spacing w:after="' + (opts.after != null ? opts.after : 120) + '"/>';
+    if (opts.borderBottom) pPr += '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="C7D6DA"/></w:pBdr>';
+    pPr += "</w:pPr>";
+    return "<w:p>" + pPr + innerRuns + "</w:p>";
+  }
+  function wHeading(text) {
+    return wPara(wRun(text, {b: true, color: "1F4E66", size: 15, font: "Cambria"}), {after: 160, borderBottom: true});
+  }
+  function wBlankLine() {
+    return wPara(wRun(""), {after: 260, borderBottom: true});
+  }
+  function wCell(text, opts) {
+    opts = opts || {};
+    var tcPr = "<w:tcPr>";
+    if (opts.width) tcPr += '<w:tcW w:w="' + opts.width + '" w:type="dxa"/>';
+    tcPr += '<w:tcBorders>' +
+      '<w:top w:val="single" w:sz="4" w:color="C7D6DA"/>' +
+      '<w:left w:val="single" w:sz="4" w:color="C7D6DA"/>' +
+      '<w:bottom w:val="single" w:sz="4" w:color="C7D6DA"/>' +
+      '<w:right w:val="single" w:sz="4" w:color="C7D6DA"/>' +
+      "</w:tcBorders>";
+    if (opts.shade) tcPr += '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.shade + '"/>';
+    tcPr += "</w:tcPr>";
+    return "<w:tc>" + tcPr + wPara(wRun(text, opts.run || {}), {after: 40}) + "</w:tc>";
+  }
+  function wRow(cells) { return "<w:tr>" + cells.join("") + "</w:tr>"; }
+  function wTable(rows, colWidths) {
+    colWidths = colWidths || [9638];
+    var grid = colWidths.map(function(w){ return '<w:gridCol w:w="' + w + '"/>'; }).join("");
+    return '<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders>' +
+      '<w:top w:val="single" w:sz="4" w:color="C7D6DA"/>' +
+      '<w:left w:val="single" w:sz="4" w:color="C7D6DA"/>' +
+      '<w:bottom w:val="single" w:sz="4" w:color="C7D6DA"/>' +
+      '<w:right w:val="single" w:sz="4" w:color="C7D6DA"/>' +
+      '<w:insideH w:val="single" w:sz="4" w:color="C7D6DA"/>' +
+      '<w:insideV w:val="single" w:sz="4" w:color="C7D6DA"/>' +
+      "</w:tblBorders></w:tblPr><w:tblGrid>" + grid + "</w:tblGrid>" + rows.join("") + "</w:tbl>";
+  }
+
+  function getInputValue(sel) {
+    var el = document.querySelector(sel);
+    return el ? (el.value || "").trim() : "";
+  }
+  function getSlotAnswer(id) {
+    var slot = document.getElementById(id);
+    if (!slot || !slot.classList.contains("correct")) return "";
+    var chip = slot.querySelector(".chip");
+    return chip ? chip.textContent.trim() : "";
+  }
+
+  function buildFicheDocx() {
+    var VW = [4000, 2819, 2819];
+    var name = getInputValue("#studentName");
+    var rule = getInputValue("#step4-rule");
+
+    var verbs = [
+      ["navigo, -as, -are (naviguer)", "p1"],
+      ["fleo, -es, -ere (pleurer)", "p2"],
+      ["scribo, -is, -ere (écrire)", "p3"],
+      ["dormio, -is, -ire (dormir)", "p4"],
+      ["fugio, -is, -ere (fuir)", "p5"]
+    ];
+    var verbRows = [wRow([
+      wCell("Verbe", {width: VW[0], shade: "F3E9D4", run: {b: true, color: "1F4E66", size: 10}}),
+      wCell("Ablatif singulier", {width: VW[1], shade: "F3E9D4", run: {b: true, color: "1F4E66", size: 10}}),
+      wCell("Ablatif pluriel", {width: VW[2], shade: "F3E9D4", run: {b: true, color: "1F4E66", size: 10}})
+    ])];
+    verbRows.push(wRow([
+      wCell("amo, -as, -are (aimer) — exemple", {width: VW[0], run: {i: true, size: 10}}),
+      wCell("amante", {width: VW[1], run: {i: true, size: 10}}),
+      wCell("amantibus", {width: VW[2], run: {i: true, size: 10}})
+    ]));
+    verbs.forEach(function(v){
+      var row = document.querySelector('tr[data-row="' + v[1] + '"]');
+      var inputs = row ? row.querySelectorAll("input") : [];
+      var sing = inputs[0] ? inputs[0].value.trim() : "";
+      var plur = inputs[1] ? inputs[1].value.trim() : "";
+      verbRows.push(wRow([
+        wCell(v[0], {width: VW[0], run: {i: true, size: 10}}),
+        wCell(sing, {width: VW[1], run: {size: 10}}),
+        wCell(plur, {width: VW[2], run: {size: 10}})
+      ]));
+    });
+
+    var sentences6 = [
+      ["Plinio dormiente, servi nubem magnam videbant.", "step6-t1"],
+      ["Matribus clamantibus, cinis in vias cadebat.", "step6-t2"],
+      ["Nautis navigantibus, mons ignem emittebat.", "step6-t3"]
+    ];
+    var body6 = "";
+    sentences6.forEach(function(s, i){
+      body6 += wPara(wRun((i + 1) + ". ", {b: true}) + wRun(s[0], {i: true}), {after: 40});
+      var answer = getInputValue("#" + s[1]);
+      if (answer) {
+        body6 += wPara(wRun(answer), {after: 200, borderBottom: true});
+      } else {
+        body6 += wBlankLine() + wBlankLine();
+      }
+    });
+
+    var items7 = [
+      ["Les soldats attendaient pendant que Pline écrivait.", "Milites exspectabant, ", ".", "slot-w1n", "slot-w1p"],
+      ["Pendant que les enfants pleuraient, la mère préparait le dîner.", "", ", mater cenam parabat.", "slot-w2n", "slot-w2p"],
+      ["Les habitants fuyaient pendant que la montagne tremblait.", "Incolae fugiebant, ", ".", "slot-w3n", "slot-w3p"]
+    ];
+    var body7 = "";
+    items7.forEach(function(it, i){
+      body7 += wPara(wRun((i + 1) + ". ", {b: true}) + wRun("« " + it[0] + " »"), {after: 40});
+      var nom = getSlotAnswer(it[3]);
+      var part = getSlotAnswer(it[4]);
+      var mid = (nom && part) ? (nom + " " + part) : "______________________";
+      body7 += wPara(wRun(it[1], {i: true}) + wRun(mid, {i: true}) + wRun(it[2], {i: true}), {after: 200});
+    });
+
+    var vocab6 = "cado, -is, -ere, cecidi, casum : tomber · cinis, cineris m. : cendre · clamo, -as, -are : crier · dormio, -is, -ire : dormir · emitto, -is, -ere : lancer · ignis, ignis m. : feu · in + acc. : sur · magnus, -a, -um : grand · mater, matris f. : mère · mons, montis m. : montagne · nauta, nautae m. : marin · navigo, -as, -are : naviguer · nubes, nubis f. : nuage · servus, servi m. : esclave · via, viae f. : rue · video, -es, -ere : voir";
+    var vocab7 = "fleo, -es, -ere, flevi, fletum : pleurer · mons, montis m. : montagne · Plinius, Plinii m. : Pline · puer, pueri m. : enfant · scribo, -is, -ere, scripsi, scriptum : écrire · tremo, -is, -ere, tremui : trembler";
+
+    var body = "";
+    body += wPara(wRun("LATIN 3e · SÉQUENCE « LA CATASTROPHE DE POMPÉI »", {b: true, color: "C9601A", size: 9.5}), {after: 40});
+    body += wPara(wRun("Fiche de synthèse — L'ablatif absolu", {b: true, color: "1F4E66", size: 22, font: "Cambria"}), {after: 40});
+    body += wPara(wRun("Vesuvio fumante… — je garde une trace de ce que j'ai compris.", {i: true}), {after: 200});
+    body += wPara(wRun("Nom, prénom : ", {b: true}) + wRun(name || "_____________________________________________"), {after: 280});
+
+    body += wHeading("1 · Ce que je retiens");
+    body += wPara(wRun("Mots à utiliser : participe présent, sujet, ablatif, complément circonstanciel", {i: true, color: "4F6470", size: 10}), {after: 120});
+    if (rule) {
+      body += wPara(wRun(rule), {after: 240});
+    } else {
+      for (var bl = 0; bl < 5; bl++) body += wBlankLine();
+    }
+
+    body += wHeading("2 · La formation du participe présent");
+    body += wPara(wRun("Le participe présent se forme sur le radical du verbe, auquel on ajoute -ns (on enlève -re de l'infinitif : ama-re → amans). Il se décline ensuite comme un adjectif de la 3e déclinaison."), {after: 80});
+    body += wPara(wRun("À l'ablatif, la terminaison est -nte au singulier et -ntibus au pluriel. Pour les verbes de la 4e conjugaison et les verbes en -io de la 3e, on intercale -ie- avant la terminaison."), {after: 160});
+
+    body += wHeading("3 · Exercice V — Je forme les participes présents");
+    body += wTable(verbRows, VW);
+    body += wPara("", {after: 160});
+
+    body += wHeading("4 · Exercice VI — Je traduis des phrases latines");
+    body += body6;
+    body += wPara(wRun("Vocabulaire : ", {b: true, color: "1F4E66", size: 9.5}) + wRun(vocab6, {i: true, color: "4F6470", size: 9.5}), {after: 200});
+
+    body += wHeading("5 · Exercice VII — J'écris des ablatifs absolus");
+    body += body7;
+    body += wPara(wRun("Vocabulaire : ", {b: true, color: "1F4E66", size: 9.5}) + wRun(vocab7, {i: true, color: "4F6470", size: 9.5}), {after: 200});
+
+    var starLines = [
+      "repérer un ablatif absolu dans une phrase",
+      "reconnaître le participe présent et son sens temporel",
+      "former le participe présent à l'ablatif",
+      "traduire et composer des phrases avec un ablatif absolu"
+    ];
+    var bravoCell = wPara(wRun("Bravo, le sentier est terminé !", {b: true, color: "FFF8EC", size: 15, font: "Cambria"}), {after: 120});
+    starLines.forEach(function(s){ bravoCell += wPara(wRun("★ " + s, {color: "F4F6EF", size: 10.5}), {after: 60}); });
+    body += '<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/></w:tblPr><w:tblGrid><w:gridCol w:w="9638"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="9638" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="1F4E66"/><w:tcMar><w:top w:w="200" w:type="dxa"/><w:bottom w:w="200" w:type="dxa"/><w:left w:w="260" w:type="dxa"/><w:right w:w="260" w:type="dxa"/></w:tcMar></w:tcPr>' + bravoCell + "</w:tc></w:tr></w:tbl>";
+
+    var documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      "<w:body>" + body +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr>' +
+      "</w:body></w:document>";
+
+    var contentTypesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      "</Types>";
+
+    var relsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      "</Relationships>";
+
+    var zipEnc = new TextEncoder();
+    return makeZip([
+      {name: "[Content_Types].xml", data: zipEnc.encode(contentTypesXml)},
+      {name: "_rels/.rels", data: zipEnc.encode(relsXml)},
+      {name: "word/document.xml", data: zipEnc.encode(documentXml)}
+    ]);
+  }
+
+  /* ---------- download the synthesis handout, filled with this student's own answers ---------- */
+  function nativeBrowserDownload(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }
+
+  var downloadBtn = document.getElementById("downloadFiche");
+  if (downloadBtn) {
+    downloadBtn.addEventListener("click", function(){
+      var statusEl = document.getElementById("downloadStatus");
+      statusEl.textContent = "";
+      var filename = "Fiche de synthese - ablatif absolu.docx";
+      (async function(){
+        var blob = buildFicheDocx();
+        var downloads = null;
+        if (window.claude && typeof window.claude.use === "function") {
+          try { downloads = await window.claude.use("downloads"); } catch (e) { downloads = null; }
+        }
+        if (downloads) {
+          try {
+            var result = await downloads.save({filename: filename, data: blob});
+            statusEl.textContent = result.status === "saved" ? "Fiche enregistrée avec tes réponses !" : "Fiche envoyée.";
+            return;
+          } catch (err) {
+            if (err && err.code === "declined") {
+              statusEl.textContent = "Téléchargement annulé.";
+              return;
+            }
+            /* fall through to the native browser download below */
+          }
+        }
+        try {
+          nativeBrowserDownload(blob, filename);
+          statusEl.textContent = "Fiche téléchargée avec tes réponses !";
+        } catch (err) {
+          statusEl.textContent = "Le téléchargement a échoué : demande la fiche à ton professeur.";
+        }
+      })();
+    });
+  }
+})();
+</script>
